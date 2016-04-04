@@ -8,7 +8,7 @@ O aluno poderá solicitar aproveitamento de estudos e/ou certificação de conhe
 Aluno
 
 **Atores Secundários**
----
+
 
 **Pré-condições**
 - Estar logado

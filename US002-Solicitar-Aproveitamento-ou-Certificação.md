@@ -36,9 +36,6 @@ A solicitação é enviada ao CRE
 - Solicitações só pode ser feitas dentro do período de solicitações 
 
 **Requisitos Não Funcionais**
-- O tempo de resposta dessa funcionalidade devera ser
-de 3 segundos.
-- O sistema possuíra tempo de sessão de 30 minutos.
 
 **Autor**
 Thiago Mazuhim, Paula Bol

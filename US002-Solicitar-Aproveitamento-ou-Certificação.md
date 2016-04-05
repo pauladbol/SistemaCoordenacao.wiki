@@ -12,7 +12,7 @@ Aluno
 
 **Pré-condições**
 - Estar logado
-- Estar matriculado
+- O período de solicitações deve estar aberto
 
 **Fluxo Principal**
 P1. O ator acessa a pagina de solicitações.
@@ -33,7 +33,7 @@ b) O sistema retorna a P2.
 A solicitação é enviada ao CRE
 
 **Regras de Negócio**
-- O aluno só pode fazer uma solicitação para uma matéria na qual ele esta matriculado.
+- Solicitações só pode ser feitas dentro do período de solicitações 
 
 **Requisitos Não Funcionais**
 - O tempo de resposta dessa funcionalidade devera ser

@@ -1,5 +1,7 @@
 **Nome do Caso de Uso:** Abrir Período de Solicitação para Certificação de Conhecimento e Aproveitamento de Estudo
+
 **Resumo (Objetivo):** O Funcionário do CRE poderá criar um período para solicitação de Certificação de Conhecimento e Aproveitamento de Estudo
+
 **Atores Primários:** Funcionário do CRE
 **Atores Secundários:** N/A
 **Pré-condições**

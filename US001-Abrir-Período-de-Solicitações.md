@@ -26,17 +26,17 @@
 
 **Fluxo Alternativo:** 
 
-* FA1. No P4, quando o ator não preenche algum dos campos ou informar uma data inválida. 
+* FA1: No P4, quando o ator não preenche algum dos campos ou informar uma data inválida. 
 
-* * a) O sistema mostra uma mensagem “Deve ser informado uma data válida!”. 
+* a) O sistema mostra uma mensagem “Deve ser informado uma data válida!”. 
 
-* * b) O sistema retorna a P2. 
+* b) O sistema retorna a P2. 
 
-* FA2. No P4, quando tiver um período de solicitações aberto com 1 ou mais dias iguais ao do período informado. 
+* FA2: No P4, quando tiver um período de solicitações aberto com 1 ou mais dias iguais ao do período informado. 
 
-* * a) O sistema mostra uma mensagem “Já existe um período para solicitações aberto.” 
+* a) O sistema mostra uma mensagem “Já existe um período para solicitações aberto.” 
 
-* * b)  O sistema retorna a P2.
+* b) O sistema retorna a P2.
 
 **Pós-condições:** 
 

@@ -32,6 +32,8 @@
     `protocolo int,`
     `tipo varchar(20),`
     `estado varchar(20),`
+    `observacao text,`
+    `jutificativa text,`
     `aluno int, `
 	`disciplina int,`
     `constraint solicita_aluno foreign key (aluno) references Aluno (id),`

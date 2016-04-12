@@ -9,12 +9,12 @@
 `);`
 
 `create table Aluno(`
-	`id int primary key auto_increment not null`
+	`id int primary key auto_increment not null,`
    	`constraint aluno_usuario foreign key (id) references Usuario (id)`
 `);`
 
 `create table Professor(`
-	`id int primary key auto_increment not null`
+	`id int primary key auto_increment not null,`
    	`constraint aluno_professor foreign key (id) references Usuario (id)`
 `);`
 

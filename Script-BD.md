@@ -27,7 +27,7 @@
     
 `);`
 
-`create table Solicita(`
+`create table Solicitacao(`
 	`id int primary key auto_increment not null,`
     `protocolo int,`
     `tipo varchar(20),`

@@ -37,3 +37,9 @@
     `constraint solicita_aluno foreign key (aluno) references Aluno (id),`
     `constraint solicita_disciplina foreign key (disciplina) references Disciplina (id)`
 `);`
+`create table documento(`
+	`id int not null primary key auto_increment,`
+    `arquivo longblob, `
+    `solicitacao int,`
+    `constraint documento_solicitacao foreign key (solicitacao) references solicitacao (id)   `
+`);`

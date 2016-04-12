@@ -1,0 +1,39 @@
+`create database SistemaCoordenacao;`
+
+`use SistemaCoordenacao;`
+
+`create table Usuario(`
+`id int primary key auto_increment not null,`
+    	`nome varchar(30),`
+    	`matricula varchar(10)`
+`);`
+
+`create table Aluno(`
+	`id int primary key auto_increment not null`
+   	`constraint aluno_usuario foreign key (id) references Usuario (id)`
+`);`
+
+`create table Professor(`
+	`id int primary key auto_increment not null`
+   	`constraint aluno_professor foreign key (id) references Usuario (id)`
+`);`
+
+`create table Disciplina(`
+	`id int primary key auto_increment not null,`
+    `nome varchar(20),`
+    `ementa text,`
+    `professor int,`
+    `constraint disciplina_professor foreign key (professor) references Professor (id)`
+    
+`);`
+
+`create table Solicita(`
+	`id int primary key auto_increment not null,`
+    `protocolo int,`
+    `tipo varchar(20),`
+    `estado varchar(20),`
+    `aluno int, `
+	`disciplina int,`
+    `constraint solicita_aluno foreign key (aluno) references Aluno (id),`
+    `constraint solicita_disciplina foreign key (disciplina) references Disciplina (id)`
+`);`

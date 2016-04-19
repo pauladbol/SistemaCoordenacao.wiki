@@ -42,12 +42,20 @@
     `solicitacao int, `
     `constraint documento_solicitacao foreign key (solicitacao) references solicitacao (id) `
     `);`
+
 `create table Curso(`
 	`id int not null primary key auto_increment, `
     `nome varchar(50)`
 `);`
+
 `create table DisciplinaCurso(`
 	`id int not null primary key auto_increment, `
     `curso_id int references curso(id),`
     `disciplina_id int references disciplina(id)`
+`);`
+
+`create table PeriodoSolicitacao (`
+	`id int auto_increment primary key,`
+    `data_inicio timestamp,`
+    `date_fim timestamp`
 `);`

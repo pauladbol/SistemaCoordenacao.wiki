@@ -56,6 +56,6 @@
 
 `create table PeriodoSolicitacao (`
 	`id int auto_increment primary key,`
-    `data_inicio timestamp,`
-    `date_fim timestamp`
+    `data_inicio timestamp not null,`
+    `date_fim timestamp not null`
 `);`

@@ -37,7 +37,7 @@
     `constraint solicita_disciplina foreign key (disciplina) references Disciplina (id) `
     `);`
 
-`create table documento( id int not null primary key auto_increment, `
+`create table Documento( id int not null primary key auto_increment, `
 	`arquivo longblob, `
     `solicitacao int, `
     `constraint documento_solicitacao foreign key (solicitacao) references solicitacao (id) `
@@ -59,3 +59,5 @@
     `data_inicio timestamp not null,`
     `date_fim timestamp not null`
 `);`
+
+`alter table Documento add nome varchar(30), add tamanho bigint;`

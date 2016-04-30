@@ -61,3 +61,19 @@
 `);`
 
 `alter table Documento add nome varchar(30), add tamanho bigint;`
+
+`use SistemaCoordenacao;`
+
+`alter table solicitacao drop foreign key solicita_aluno;`
+
+`alter table solicitacao drop aluno;`
+
+`drop table aluno;`
+
+`drop table professor;`
+
+`alter table usuario add tipo varchar(20);`
+
+`alter table solicitacao add usuario int;`
+
+`alter table solicitacao add constraint solicita_usuario foreign key (usuario) references Usuario (id);`

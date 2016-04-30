@@ -81,46 +81,77 @@
 `alter table disciplina change nome nome varchar(50);`
 
 `insert usuario (nome, matricula, tipo) values ('Thiago','123','Aluno');`
+
 `insert usuario (nome, matricula, tipo) values ('Paula','456','Aluno');`
+
 `insert usuario (nome, matricula, tipo) values ('Andrei','789','Aluno');`
+
 `insert usuario (nome, matricula, tipo) values ('Bruno','147','Aluno');`
+
 `insert usuario (nome, matricula, tipo) values ('Leonardo','987','Professor');`
+
 `insert usuario (nome, matricula, tipo) values ('Eliana','654','Professor');`
+
 `insert usuario (nome, matricula, tipo) values ('Regina','321','Professor');`
+
 `insert usuario (nome, matricula, tipo) values ('Marcia','741','Professor');`
 
+
+
 `insert curso (nome) values ('Analise e Desenvolvimento de Sistemas');`
+
 `insert curso (nome) values ('Eletronica Industrial');`
+
 `insert curso (nome) values ('Gestão Desportiva e de Lazer');`
+
 `insert curso (nome) values ('Informatica Para Internet');`
+
 `insert curso (nome) values ('Administração');`
 
-`insert disciplina (nome, ementa) values ('Desenvolvimento de Sistemas 1', 'Ferramentas ágeis para Desenvolvimento Baseado em Componentes. Padrões de`
+
+
+`insert disciplina (nome, ementa) values ('Desenvolvimento de Sistemas 1', 'Ferramentas ágeis para Desenvolvimento Baseado 
+em Componentes. Padrões de`
 `Projeto e Frameworks. Programação Baseada em Componentes. Mapeamento ObjetoRelacional:`
 `JPA e Hibernate. Padrões de Projeto: DAO e Thread Local. Introdução ao Framework JavaServer Faces . suporte a Ajax`
 `. Rich Internet Applications.');`
 `insert disciplina (nome, ementa) values ('Análise e Projeto de Sistemas ','Introdução à análise e projeto de sistemas. Caracterização e aplicação de`
 `metodologias e ferramentas de modelagem de sistemas orientados a objetos. Apresentação e`
 `aplicação de uma metodologia desenvolvimento de sistemas de software.');`
+
 `insert disciplina (nome, ementa) values ('Matemática Discreta','Teoria dos Conjuntos. Lógica Proposicional. Polinômios. Sequências Numéricas.`
 `Indução Matemática.');`
+
 `insert disciplina (nome, ementa) values ('Português Instrumental','Leitura, interpretação e produção de textos. Coesão e coerência textuais. Texto`
 `dissertativo de caráter científico. Texto informativo técnico. Normas gramaticais usuais. Gêneros textuais: resumo, resenha, artigo acadêmico, relatório,`
 `monografia. Referenciação bibliográfica. Oratória. Recursos audiovisuais: regras básicas para`
 `a produção de exposições orais.');`
+
 `insert disciplina (nome, ementa) values ('Programação 2','Classes e Objetos conceitos avançados. Herança. Interfaces e Polimorfismo.`
 `Encapsulamento de Dados. Sobrecarga e Sob-escrita de Métodos. Tratamento de Exceções e`
 `Erros. Linguagem de Programação Orientada a Objeto.');`
 
+
 `insert disciplinacurso (curso_id, disciplina_id) values (1,1);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (1,2);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (1,3);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (1,4);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (1,5);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (2,3);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (3,3);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (3,4);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (4,3);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (4,4);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (5,3);`
+
 `insert disciplinacurso (curso_id, disciplina_id) values (5,4);`

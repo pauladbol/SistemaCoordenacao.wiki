@@ -115,6 +115,7 @@ em Componentes. Padrões de`
 `Projeto e Frameworks. Programação Baseada em Componentes. Mapeamento ObjetoRelacional:`
 `JPA e Hibernate. Padrões de Projeto: DAO e Thread Local. Introdução ao Framework JavaServer Faces . suporte a Ajax`
 `. Rich Internet Applications.');`
+
 `insert disciplina (nome, ementa) values ('Análise e Projeto de Sistemas ','Introdução à análise e projeto de sistemas. Caracterização e aplicação de`
 `metodologias e ferramentas de modelagem de sistemas orientados a objetos. Apresentação e`
 `aplicação de uma metodologia desenvolvimento de sistemas de software.');`

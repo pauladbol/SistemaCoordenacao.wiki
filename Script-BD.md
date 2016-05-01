@@ -156,3 +156,5 @@ em Componentes. Padrões de`
 `insert disciplinacurso (curso_id, disciplina_id) values (5,3);`
 
 `insert disciplinacurso (curso_id, disciplina_id) values (5,4);`
+
+`alter table PeriodoSolicitacao change date_fim data_fim timestamp;`

@@ -30,9 +30,10 @@
     `tipo varchar(20), `
     `estado varchar(20), `
     `observacao text, `
-    `jutificativa text, `
+    `justificativa text, `
     `aluno int, `
     `disciplina int, `
+    `nome_disciplina varchar(50),`
     `constraint solicita_aluno foreign key (aluno) references Aluno (id), `
     `constraint solicita_disciplina foreign key (disciplina) references Disciplina (id) `
     `);`

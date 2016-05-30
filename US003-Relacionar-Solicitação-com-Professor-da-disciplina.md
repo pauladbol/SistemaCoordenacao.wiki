@@ -1,18 +1,18 @@
-Nome do Caso de Uso: Relacionar Solicitação com professor de disciplina adequada
+**Nome do Caso de Uso:** Relacionar Solicitação com professor de disciplina adequada
 
-Resumo : O Funcionário do CRE poderá relacionar uma solicitação já aprovada a um professor da disciplina correspondente
+**Resumo :** O Funcionário do CRE poderá relacionar uma solicitação já aprovada a um professor da disciplina correspondente
 
-Atores Primários: Funcionário do CRE
+**Atores Primários:** Funcionário do CRE
 
-Atores Secundários: Professor
+**Atores Secundários:** Professor
 
-Pré-condições
+**Pré-condições**
 
 Estar logado
 Solicitação previamente aprovada pelo funcionário do CRE
 Professores relacionados a disciplina
 
-Fluxo Principal:
+**Fluxo Principal:**
 
 P1. O ator acessa a página de "Solicitações aguardando avaliação"
 
@@ -28,7 +28,7 @@ P6. O ator pressiona o botão "Ok"
 
 P7. O sistema mostra uma mensagem de sucesso
 
-Fluxo Alternativo:
+**Fluxo Alternativo:**
 
 FA1: No P6, quando o ator não selecionou um professor
 
@@ -36,22 +36,22 @@ a) O sistema mostra uma mensagem “Deve ser selecionado um professor”.
 
 b) O sistema retorna a P4.
 
-Pós-condições:
+**Pós-condições:**
 
 Solicitação deve estar aprovada a um professor
 Solicitação não deve ser mostrada na lista do funcionário do CRE
 
-Regras de Negócio
+**Regras de Negócio**
 
 N/A
 Requisitos Não Funcionais
 
 N/A
-Autor: Bruno Scheltzke
+**Autor:** Bruno Scheltzke
 
-Data: 30/05/2016
+**Data:** 30/05/2016
 
-Regras de Validação
+**Regras de Validação**
 
-Observações
+**Observações**
 Versão 1.0.0

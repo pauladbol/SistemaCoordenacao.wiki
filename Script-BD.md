@@ -111,3 +111,5 @@ alter table disciplina add coordenador int(11);
 alter table disciplina add foreign key (professor) references Professor(id);
 
 alter table disciplina add foreign key (coordenador) references Professor(id);
+
+ALTER TABLE `sistemacoordenacao`.`solicitacao` DROP COLUMN `nome_disciplina`;

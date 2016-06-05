@@ -113,3 +113,5 @@ alter table disciplina add foreign key (professor) references Professor(id);
 alter table disciplina add foreign key (coordenador) references Professor(id);
 
 ALTER TABLE solicitacao DROP COLUMN `nome_disciplina`;
+
+alter table solicitacao change protocolo protocolo varchar(20);

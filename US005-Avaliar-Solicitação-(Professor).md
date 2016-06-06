@@ -40,7 +40,7 @@ A solicitação é enviada ao Coordenador
 
 **Regras de Negócio**
 - Quando o ator aceitar uma solicitação de aproveitamento de estudos o sistema muda o estado para “aprovado”.
-- Quando o ator aceitar uma solicitação de certificação de conhecimentos o sistema mantem o estado “em analise” até que saia o resultado da prova.
+- Quando o ator aceitar uma solicitação de certificação de conhecimentos o sistema mantem o estado “aguardando prova” até que saia o resultado da prova.
 -Quando a qualquer tipo de solicitação for rejeitada o sistema muda o estado para “rejeitado”
 
 **Requisitos Não Funcionais**

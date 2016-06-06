@@ -105,13 +105,13 @@ c`reate database SistemaCoordenacao;`
 
 `use sistemacoordenacao;`
 
-`create table CRE( 
+create table CRE( 
 
-	`id int primary key not null, `
+	id int primary key not null, 
 
-    `constraint cre_usuario foreign key (id) references Usuario (id) `
+    constraint cre_usuario foreign key (id) references Usuario (id) 
 
-    );`
+    );
     
 `insert usuario (nome, matricula, tipo) values ('Marta','000','cre');`
 

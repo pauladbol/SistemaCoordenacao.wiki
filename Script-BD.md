@@ -102,7 +102,13 @@ insert disciplinacurso (curso_id, disciplina_id) values (5,4);
 
 alter table PeriodoSolicitacao change date_fim data_fim timestamp;
 
-create table Professor( id int primary key auto_increment not null, coordenador boolean);
+create table Professor( id int primary key auto_increment not null, nome, varchar(11), coordenador boolean);
+
+alter table Professor add nome varchar(11);
+
+create table Aluno( id int primary key auto_increment not null, nome varchar(11));
+
+create table CRE( id int primary key auto_increment not null, nome varchar(11));
 
 alter table disciplina add professor int(11);
 
@@ -112,6 +118,24 @@ alter table disciplina add foreign key (professor) references Professor(id);
 
 alter table disciplina add foreign key (coordenador) references Professor(id);
 
-ALTER TABLE solicitacao DROP COLUMN `nome_disciplina`;
+ALTER TABLE solicitacao DROP COLUMN nome_disciplina;
 
 alter table solicitacao change protocolo protocolo varchar(20);
+
+insert into Professor values (1, true, 'Jorge');
+
+insert into Professor values (2, false, 'Ricardo');
+
+insert into PRofessor values (3, true, 'Maria');
+
+insert into Aluno values (123, 'Bruno');
+
+insert into Aluno values (456, 'Paula');
+
+insert into Aluno values (789, 'Thiago');
+
+insert into Aluno values (134, 'Andrei');
+
+insert into CRE values (1, 'Carlos');
+
+insert into CRE values (2, 'Rafaela');

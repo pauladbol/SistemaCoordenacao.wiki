@@ -122,20 +122,38 @@ ALTER TABLE solicitacao DROP COLUMN nome_disciplina;
 
 alter table solicitacao change protocolo protocolo varchar(20);
 
-insert into Professor values (1, true, 'Jorge');
 
-insert into Professor values (2, false, 'Ricardo');
 
-insert into PRofessor values (3, true, 'Maria');
 
-insert into Aluno values (123, 'Bruno');
 
-insert into Aluno values (456, 'Paula');
 
-insert into Aluno values (789, 'Thiago');
 
-insert into Aluno values (134, 'Andrei');
 
-insert into CRE values (1, 'Carlos');
+delete from Professor;
+delete from Aluno;
+delete from CRE;
 
-insert into CRE values (2, 'Rafaela');
+
+alter table Professor add matricula int(11);
+
+alter table Aluno add matricula int (11);
+
+alter table CRE add matricula int (11);
+
+insert into Professor values (1, true, 'Jorge', 123);
+
+insert into Professor values (2, false, 'Ricardo', 345);
+
+insert into PRofessor values (3, true, 'Maria', 678);
+
+insert into Aluno values (1, 'Bruno', 321);
+
+insert into Aluno values (2, 'Paula', 654);
+
+insert into Aluno values (3, 'Thiago', 987);
+
+insert into Aluno values (4, 'Andrei', 012);
+
+insert into CRE values (1, 'Carlos', 320);
+
+insert into CRE values (2, 'Rafaela', 321);

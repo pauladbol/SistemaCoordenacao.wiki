@@ -140,9 +140,33 @@
 
 `ALTER TABLE solicitacao DROP COLUMN nome_disciplina;`
 
-`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='5' WHERE `id`='1';`
-`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='6' WHERE `id`='2';`
-`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='7' WHERE `id`='3';`
-`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='8' WHERE `id`='4';`
-`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='5' WHERE `id`='5';`
+`alter table Professor add matricula int(11);`
+
+`alter table Aluno add nome varchar(11);`
+
+`alter table CRE add nome varchar(11);`
+
+`alter table Professor add nome varchar(11);`
+
+`alter table Aluno add matricula int (11);`
+
+`alter table CRE add matricula int (11);`
+
+`insert into Professor values (1, true,123, 'Jorge');`
+
+`insert into Professor values (2, false,345, 'Ricardo');`
+
+`insert into PRofessor values (3, true, 678, 'Maria');`
+
+`insert into Aluno values (1, 321, 'Bruno');`
+
+`insert into Aluno values (2, 654, 'Paula');`
+
+`insert into Aluno values (3, 987, 'Thiago');`
+
+`insert into Aluno values (4,012, 'Andrei');`
+
+`insert into CRE values (1, 320,'Carlos');`
+
+`insert into CRE values (2, 321,'Rafaela');`
 

@@ -27,7 +27,7 @@ N/A
 N/A
 
 **Pós-condições**
-A solicitação é Salva.
+A solicitação é salva com estado "pré-avaliado".
 
 **Regras de Negócio**
 - Quando o ator salvar a solicitação o sistema muda o estado para “pré-avaliado”

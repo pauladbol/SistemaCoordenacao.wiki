@@ -1,6 +1,6 @@
 **Nome do Caso de Uso:** Consultar Solicitações
 
-**Resumo (Objetivo):** O Funcionário do CRE poderá consultar solicitações pendentes de encaminhamento para coordenação.
+**Resumo (Objetivo):** O usuário poderá consultar solicitações.
 
 **Atores Primários:** Todos
 
@@ -14,7 +14,7 @@
 
 * P1. O ator acessa a pagina de "Consultar Solicitações";
 
-* P2. O sistema mostra a tela de consulta com uma tabela com todas as solicitações pendentes;
+* P2. O sistema mostra a tela de consulta com todas as solicitações;
 
 **Fluxo Alternativo:** 
 
@@ -26,7 +26,7 @@
 
 **Regras de Negócio**
 
-* N/A
+* (modo que a consulta tras as informações dependendo do usuário)
 
 **Requisitos Não Funcionais**
 

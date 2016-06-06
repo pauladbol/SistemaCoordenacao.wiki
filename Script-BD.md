@@ -136,24 +136,30 @@ delete from CRE;
 
 alter table Professor add matricula int(11);
 
+alter table Aluno add nome varchar(11);
+
+alter table CRE add nome varchar(11);
+
+alter table Professor add nome varchar(11);
+
 alter table Aluno add matricula int (11);
 
 alter table CRE add matricula int (11);
 
-insert into Professor values (1, true, 'Jorge', 123);
+insert into Professor values (1, true,123, 'Jorge');
 
-insert into Professor values (2, false, 'Ricardo', 345);
+insert into Professor values (2, false,345, 'Ricardo');
 
-insert into PRofessor values (3, true, 'Maria', 678);
+insert into PRofessor values (3, true, 678, 'Maria');
 
-insert into Aluno values (1, 'Bruno', 321);
+insert into Aluno values (1, 321, 'Bruno');
 
-insert into Aluno values (2, 'Paula', 654);
+insert into Aluno values (2, 654, 'Paula');
 
-insert into Aluno values (3, 'Thiago', 987);
+insert into Aluno values (3, 987, 'Thiago');
 
-insert into Aluno values (4, 'Andrei', 012);
+insert into Aluno values (4,012, 'Andrei');
 
-insert into CRE values (1, 'Carlos', 320);
+insert into CRE values (1, 320,'Carlos');
 
-insert into CRE values (2, 'Rafaela', 321);
+insert into CRE values (2, 321,'Rafaela');

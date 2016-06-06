@@ -170,3 +170,14 @@
 
 `insert into CRE values (2, 321,'Rafaela');`
 
+`ALTER TABLE `sistemacoordenacao`.`solicitacao` `
+`ADD COLUMN `professor` INT NULL AFTER `data_prova`,`
+`ADD INDEX `solicita_professor_idx` (`professor` ASC);`
+`ALTER TABLE `sistemacoordenacao`.`solicitacao` `
+`ADD CONSTRAINT `solicita_professor``
+  `FOREIGN KEY (`professor`)`
+  `REFERENCES `sistemacoordenacao`.`professor` (`id`)`
+  `ON DELETE NO ACTION`
+  `ON UPDATE NO ACTION;`
+
+

@@ -139,3 +139,10 @@
 `alter table disciplina add foreign key (coordenador) references Professor(id);`
 
 `ALTER TABLE solicitacao DROP COLUMN nome_disciplina;`
+
+`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='5' WHERE `id`='1';`
+`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='6' WHERE `id`='2';`
+`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='7' WHERE `id`='3';`
+`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='8' WHERE `id`='4';`
+`UPDATE `sistemacoordenacao`.`disciplina` SET `professor`='5' WHERE `id`='5';`
+

@@ -1,4 +1,4 @@
-`create database SistemaCoordenacao;`
+c`reate database SistemaCoordenacao;`
 
 `use SistemaCoordenacao;`
 
@@ -6,7 +6,7 @@
 
 `create table Aluno( id int primary key not null, constraint aluno_usuario foreign key (id) references Usuario (id) );`
 
-`create table Professor( id int primary key not null, constraint aluno_professor foreign key (id) references Usuario (id) );`
+`create table Professor( id int primary key not null, coordenador boolean,constraint professor_usaurio foreign key (id) references Usuario (id) );`
 
 `create table Disciplina( id int primary key auto_increment not null, nome varchar(20), ementa text );`
 
@@ -103,19 +103,43 @@
 
 `alter table solicitacao add data_prova date;`
 
+`use sistemacoordenacao;`
+
 `create table CRE( `
+
 	`id int primary key not null, `
+
     `constraint cre_usuario foreign key (id) references Usuario (id) `
+
     `);`
     
 `insert usuario (nome, matricula, tipo) values ('Marta','000','cre');`
 
 `insert into aluno values (1);`
+
 `insert into aluno values (2);`
+
 `insert into aluno values (3);`
+
 `insert into aluno values (4);`
-`insert into professor values (5);`
-`insert into professor values (6);`
-`insert into professor values (7);`
-`insert into professor values (8);`
+
+`insert into professor values (5, 1);`
+
+`insert into professor values (6, 0);`
+
+`insert into professor values (7, 0);`
+
+`insert into professor values (8, 0);`
+
 `insert into cre values (9);`
+
+
+`alter table disciplina add professor int(11);`
+
+`alter table disciplina add coordenador int(11);`
+
+`alter table disciplina add foreign key (professor) references Professor(id);`
+
+`alter table disciplina add foreign key (coordenador) references Professor(id);`
+
+`ALTER TABLE solicitacao DROP COLUMN nome_disciplina;`

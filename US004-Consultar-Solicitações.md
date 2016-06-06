@@ -2,7 +2,7 @@
 
 **Resumo (Objetivo):** O Funcionário do CRE poderá consultar solicitações pendentes de encaminhamento para coordenação.
 
-**Atores Primários:** Funcionário do CRE
+**Atores Primários:** Todos
 
 **Atores Secundários:** N/A
 

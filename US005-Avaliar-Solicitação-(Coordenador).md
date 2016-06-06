@@ -19,7 +19,7 @@ N/A
 - P2. O sistema mostra a solicitação detalhada
 - P3. O ator verifica de há alguma observação.
 - P4. O ator faz o download dos documentos.
-- P5. O ator aceita ou indefere a solicitação.
+- P5. O ator aceita a solicitação.
 - P6. O sistema mostra uma tela com os professores da disciplina.
 - P7. O ator seleciona um professor
 - P8. O sistema salva os dados.

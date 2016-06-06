@@ -1,4 +1,4 @@
-c`reate database SistemaCoordenacao;`
+`create database SistemaCoordenacao;`
 
 `use SistemaCoordenacao;`
 
@@ -10,17 +10,15 @@ c`reate database SistemaCoordenacao;`
 
 `create table Disciplina( id int primary key auto_increment not null, nome varchar(20), ementa text );`
 
-`create table Solicitacao( id int primary key auto_increment not null, protocolo int, tipo varchar(20), estado varchar(20), observacao text, justificativa text, aluno int, disciplina int, constraint solicita_aluno foreign key (aluno) references Aluno (id), constraint solicita_disciplina foreign key (disciplina) references Disciplina (id) );`
+`create table Solicitacao( id int primary key auto_increment not null, protocolo varchar(255), tipo varchar(20), estado varchar(20), observacao text, justificativa text, aluno int, disciplina int, constraint solicita_aluno foreign key (aluno) references Aluno (id), constraint solicita_disciplina foreign key (disciplina) references Disciplina (id) );`
 
-`create table Documento( id int not null primary key auto_increment, arquivo longblob, solicitacao int, constraint documento_solicitacao foreign key (solicitacao) references solicitacao (id) );`
+`create table Documento( id int not null primary key auto_increment, arquivo longblob, solicitacao int, nome varchar(100), tamanho bigint, constraint documento_solicitacao foreign key (solicitacao) references solicitacao (id) );`
 
 `create table Curso( id int not null primary key auto_increment, nome varchar(50) );`
 
 `create table DisciplinaCurso( id int not null primary key auto_increment, curso_id int references curso(id), disciplina_id int references disciplina(id) );`
 
 `create table PeriodoSolicitacao ( id int auto_increment primary key, data_inicio timestamp not null, date_fim timestamp not null );`
-
-`alter table Documento add nome varchar(30), add tamanho bigint;`
 
 `use SistemaCoordenacao;`
 
@@ -35,7 +33,6 @@ c`reate database SistemaCoordenacao;`
 `alter table solicitacao add constraint solicita_usuario foreign key (usuario) references Usuario (id);`
 
 `alter table disciplina change nome nome varchar(50);`
-
 
 `alter table solicitacao add nome_disciplina varchar(50);`
 
@@ -101,18 +98,18 @@ c`reate database SistemaCoordenacao;`
 
 `alter table PeriodoSolicitacao change date_fim data_fim timestamp;`
 
+
 `alter table solicitacao add data_prova date;`
 
 `use sistemacoordenacao;`
 
-create table CRE( 
+`create table CRE(`
 
-	id int primary key not null, 
+``id int primary key not null, ``
 
-    constraint cre_usuario foreign key (id) references Usuario (id) 
+``constraint cre_usuario foreign key (id) references Usuario (id) ``
 
-    );
-    
+``);``
 `insert usuario (nome, matricula, tipo) values ('Marta','000','cre');`
 
 `insert into aluno values (1);`
@@ -132,7 +129,6 @@ create table CRE(
 `insert into professor values (8, 0);`
 
 `insert into cre values (9);`
-
 
 `alter table disciplina add professor int(11);`
 

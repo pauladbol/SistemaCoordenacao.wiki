@@ -15,13 +15,13 @@ N/A
 - Ter um Perfil de Funcionário do CRE
 
 **Fluxo Principal**
-P1. O ator acessa uma solicitação
-P2. O sistema mostra a solicitação detalhada
-P3. O ator faz o download dos documentos.
-P4. O ator insere observações se necessário
-P5. O sistema salva os dados.
-P6. O sistema mostra uma mensagem de dados salvos com sucesso.
-P7. O sistema muda o estado da solicitação.
+- P1. O ator acessa uma solicitação
+- P2. O sistema mostra a solicitação detalhada
+- P3. O ator faz o download dos documentos.
+- P4. O ator insere observações se necessário
+- P5. O sistema salva os dados.
+- P6. O sistema mostra uma mensagem de dados salvos com sucesso.
+- P7. O sistema muda o estado da solicitação.
 
 **Fluxo Alternativo**
 N/A

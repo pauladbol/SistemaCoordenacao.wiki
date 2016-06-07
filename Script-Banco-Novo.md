@@ -180,4 +180,7 @@
   `ON DELETE NO ACTION`
   `ON UPDATE NO ACTION;`
 
+`ALTER TABLE `sistemacoordenacao`.`periodosolicitacao` `
+`CHANGE COLUMN `data_inicio` `data_inicio` DATE NOT NULL ,`
+`CHANGE COLUMN `data_fim` `data_fim` DATE NULL ;`
 

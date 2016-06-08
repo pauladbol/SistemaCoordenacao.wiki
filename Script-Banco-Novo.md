@@ -98,37 +98,17 @@
 
 `alter table PeriodoSolicitacao change date_fim data_fim timestamp;`
 
-
 `alter table solicitacao add data_prova date;`
 
 `use sistemacoordenacao;`
 
 `create table CRE(`
 
-``id int primary key not null, ``
+`id int primary key not null,`
 
-``constraint cre_usuario foreign key (id) references Usuario (id) ``
+`constraint cre_usuario foreign key (id) references Usuario (id)`
 
-``);``
-`insert usuario (nome, matricula, tipo) values ('Marta','000','cre');`
-
-`insert into aluno values (1);`
-
-`insert into aluno values (2);`
-
-`insert into aluno values (3);`
-
-`insert into aluno values (4);`
-
-`insert into professor values (5, 1);`
-
-`insert into professor values (6, 0);`
-
-`insert into professor values (7, 0);`
-
-`insert into professor values (8, 0);`
-
-`insert into cre values (9);`
+`); insert usuario (nome, matricula, tipo) values ('Marta','000','cre');`
 
 `alter table disciplina add professor int(11);`
 
@@ -152,35 +132,24 @@
 
 `alter table CRE add matricula int (11);`
 
-`insert into Professor values (1, true,123, 'Jorge');`
+`insert into Professor values (1, 'Jorge', 123, 0);`
 
-`insert into Professor values (2, false,345, 'Ricardo');`
+`insert into Professor values (2, 'Matheus', 321, 1);`
 
-`insert into PRofessor values (3, true, 678, 'Maria');`
+`insert into Professor values (3, 'Wesley Safadao', 456, 0);`
 
-`insert into Aluno values (1, 321, 'Bruno');`
+`insert into Aluno values (1, 'Bruno', 321);`
 
-`insert into Aluno values (2, 654, 'Paula');`
+`insert into Aluno values (2, 'Paula', 654);`
 
-`insert into Aluno values (3, 987, 'Thiago');`
+`insert into Aluno values (3, 'Thiago', 987);`
 
-`insert into Aluno values (4,012, 'Andrei');`
+`insert into Aluno values (4, 'Andrei', 012);`
 
-`insert into CRE values (1, 320,'Carlos');`
+`insert into CRE values (1, 'Carlos', 320);`
 
-`insert into CRE values (2, 321,'Rafaela');`
+`insert into CRE values (2, 'Rafaela', 321);`
 
-`ALTER TABLE `sistemacoordenacao`.`solicitacao` `
-`ADD COLUMN `professor` INT NULL AFTER `data_prova`,`
-`ADD INDEX `solicita_professor_idx` (`professor` ASC);`
-`ALTER TABLE `sistemacoordenacao`.`solicitacao` `
-`ADD CONSTRAINT `solicita_professor``
-  `FOREIGN KEY (`professor`)`
-  `REFERENCES `sistemacoordenacao`.`professor` (`id`)`
-  `ON DELETE NO ACTION`
-  `ON UPDATE NO ACTION;`
+`ALTER TABLE sistemacoordenacao.solicitacao ADD COLUMN professor INT NULL AFTER data_prova, ADD INDEX solicita_professor_idx(professor ASC); ALTER TABLE sistemacoordenacao.solicitacao ADD CONSTRAINT solicita_professor FOREIGN KEY (professor) REFERENCES sistemacoordenacao.professor (id) ON DELETE NO ACTION ON UPDATE NO ACTION;`
 
-`ALTER TABLE `sistemacoordenacao`.`periodosolicitacao` `
-`CHANGE COLUMN `data_inicio` `data_inicio` DATE NOT NULL ,`
-`CHANGE COLUMN `data_fim` `data_fim` DATE NULL ;`
-
+`ALTER TABLE sistemacoordenacao.periodosolicitacao CHANGE COLUMN data_inicio data_inicio DATE NOT NULL , CHANGE COLUMN data_fim data_fim DATE NULL ;`

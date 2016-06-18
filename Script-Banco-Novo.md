@@ -4,6 +4,14 @@ use SistemaCoordenacao;
 
 create table Disciplina( id int primary key auto_increment not null, nome varchar(20), ementa text );
 
+create table Usuario( id int primary key auto_increment not null, nome varchar(30), matricula varchar(10) );
+
+create table Aluno( id int primary key not null, constraint aluno_usuario foreign key (id) references Usuario (id) );
+
+create table Professor( id int primary key not null, coordenador boolean, constraint professor_usuario foreign key (id) references Usuario (id) );
+
+create table cre( id int primary key not null, constraint cre_usuario foreign key (id) references Usuario (id) );
+
 create table Solicitacao( id int primary key auto_increment not null, protocolo varchar(255), tipo varchar(20), estado varchar(20), observacao text, justificativa text, aluno int, disciplina int, constraint solicita_aluno foreign key (aluno) references Aluno (id), constraint solicita_disciplina foreign key (disciplina) references Disciplina (id) );
 
 create table Documento( id int not null primary key auto_increment, arquivo longblob, solicitacao int, nome varchar(100), tamanho bigint, constraint documento_solicitacao foreign key (solicitacao) references solicitacao (id) );
@@ -14,34 +22,13 @@ create table DisciplinaCurso( id int not null primary key auto_increment, curso_
 
 create table PeriodoSolicitacao ( id int auto_increment primary key, data_inicio timestamp not null, date_fim timestamp not null );
 
-use SistemaCoordenacao;
+insert into Usuario values(1,'Bruno', '123'); insert into Usuario values(null,'Paula', '456'); insert into Usuario values(null,'Thiago', '789'); insert into Usuario values(null,'Andrei', '012'); insert into Usuario values(null,'Jorge', '134'); insert into Usuario values(null,'Marcos', '145'); insert into Usuario values(null,'Roger', '157');
 
-create table Usuario( id int primary key auto_increment not null, nome varchar(30), matricula varchar(10) );
-
-create table Aluno( id int primary key not null, constraint aluno_usuario foreign key (id) references Usuario (id) );
-
-create table Professor( id int primary key not null, coordenador boolean, constraint professor_usuario foreign key (id) references Usuario (id) );
-
-create table cre( id int primary key not null, constraint cre_usuario foreign key (id) references Usuario (id) );
-
-
-insert into Usuario values(1,'Bruno', '123');
-insert into Usuario values(null,'Paula', '456');
-insert into Usuario values(null,'Thiago', '789');
-insert into Usuario values(null,'Andrei', '012');
-insert into Usuario values(null,'Jorge', '134');
-insert into Usuario values(null,'Marcos', '145');
-insert into Usuario values(null,'Roger', '157');
-
-insert into Aluno values(1);
-insert into Aluno values(2);
-insert into Aluno values(3);
-insert into Aluno values(4);
+insert into Aluno values(1); insert into Aluno values(2); insert into Aluno values(3); insert into Aluno values(4);
 
 insert into cre values(5);
 
-insert into Professor values(6,0);
-insert into Professor values(7,1);
+insert into Professor values(6,0); insert into Professor values(7,1);
 
 alter table solicitacao drop foreign key solicita_aluno;
 
@@ -114,7 +101,6 @@ alter table disciplina add foreign key (professor) references Professor(id);
 alter table disciplina add foreign key (coordenador) references Professor(id);
 
 ALTER TABLE solicitacao DROP COLUMN nome_disciplina;
-
 
 ALTER TABLE sistemacoordenacao.solicitacao ADD COLUMN professor INT NULL AFTER data_prova, ADD INDEX solicita_professor_idx(professor ASC); ALTER TABLE sistemacoordenacao.solicitacao ADD CONSTRAINT solicita_professor FOREIGN KEY (professor) REFERENCES sistemacoordenacao.professor (id) ON DELETE NO ACTION ON UPDATE NO ACTION;
 

@@ -2,12 +2,6 @@ create database SistemaCoordenacao;
 
 use SistemaCoordenacao;
 
-create table Usuario( id int primary key auto_increment not null, nome varchar(30), matricula varchar(10) );
-
-create table Aluno( id int primary key not null, constraint aluno_usuario foreign key (id) references Usuario (id) );
-
-create table Professor( id int primary key not null, coordenador boolean,constraint professor_usaurio foreign key (id) references Usuario (id) );
-
 create table Disciplina( id int primary key auto_increment not null, nome varchar(20), ementa text );
 
 create table Solicitacao( id int primary key auto_increment not null, protocolo varchar(255), tipo varchar(20), estado varchar(20), observacao text, justificativa text, aluno int, disciplina int, constraint solicita_aluno foreign key (aluno) references Aluno (id), constraint solicita_disciplina foreign key (disciplina) references Disciplina (id) );
@@ -102,13 +96,7 @@ alter table solicitacao add data_prova date;
 
 use sistemacoordenacao;
 
-create table CRE(
-
-id int primary key not null,
-
-constraint cre_usuario foreign key (id) references Usuario (id)
-
-); insert usuario (nome, matricula, tipo) values ('Marta','000','cre');
+insert usuario (nome, matricula, tipo) values ('Marta','000','cre');
 
 alter table disciplina add professor int(11);
 
@@ -120,52 +108,42 @@ alter table disciplina add foreign key (coordenador) references Professor(id);
 
 ALTER TABLE solicitacao DROP COLUMN nome_disciplina;
 
-alter table Professor add matricula int(11);
-
-alter table Aluno add nome varchar(11);
-
-alter table CRE add nome varchar(11);
-
-alter table Professor add nome varchar(11);
-
-alter table Aluno add matricula int (11);
-
-alter table CRE add matricula int (11);
-
-insert into Professor values (1, 'Jorge', 123, 0);
-
-insert into Professor values (2, 'Matheus', 321, 1);
-
-insert into Professor values (3, 'Wesley Safadao', 456, 0);
-
-insert into Aluno values (1, 'Bruno', 321);
-
-insert into Aluno values (2, 'Paula', 654);
-
-insert into Aluno values (3, 'Thiago', 987);
-
-insert into Aluno values (4, 'Andrei', 012);
-
-insert into CRE values (1, 'Carlos', 320);
-
-insert into CRE values (2, 'Rafaela', 321);
 
 ALTER TABLE sistemacoordenacao.solicitacao ADD COLUMN professor INT NULL AFTER data_prova, ADD INDEX solicita_professor_idx(professor ASC); ALTER TABLE sistemacoordenacao.solicitacao ADD CONSTRAINT solicita_professor FOREIGN KEY (professor) REFERENCES sistemacoordenacao.professor (id) ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 ALTER TABLE sistemacoordenacao.periodosolicitacao CHANGE COLUMN data_inicio data_inicio DATE NOT NULL , CHANGE COLUMN data_fim data_fim DATE NULL ;
 
 
-drop table aluno;
-drop table cre;
-drop table professor;
-drop table usuario;
-
 
 create table Usuario( id int primary key auto_increment not null, nome varchar(30), matricula varchar(10) );
 
-create table Aluno( id int primary key not null, constraint aluno_usuario foreign key (id) references Usuario (id) );
+create table Aluno( id int primary key not null auto_increment, usuario_id int, constraint aluno_usuario foreign key (usuario_id) references Usuario (id) );
 
-create table Professor( id int primary key not null, coordenador boolean, constraint professor_usuario foreign key (id) references Usuario (id) );
+create table Professor( id int primary key not null auto_increment, coordenador boolean, usuario_id int, constraint professor_usuario foreign key (usuario_id) references Usuario (id) );
 
-create table cre( id int primary key not null, constraint cre_usuario foreign key (id) references Usuario (id) );
+create table cre( id int primary key not null auto_increment, usuario_id int, constraint cre_usuario foreign key (usuario_id) references Usuario (id) );
+
+
+insert into Usuario values(1,'Bruno', '123');
+insert into Usuario values(null,'Paula', '456');
+insert into Usuario values(null,'Thiago', '789');
+insert into Usuario values(null,'Andrei', '012');
+insert into Usuario values(null,'Jorge', '134');
+insert into Usuario values(null,'Marcos', '145');
+insert into Usuario values(null,'Roger', '157');
+
+insert into Aluno values(1, 1);
+insert into Aluno values(null, 2);
+insert into Aluno values(null, 3);
+insert into Aluno values(null, 4);
+
+insert into cre values(1, 5);
+
+insert into Professor values(1, 0, 6);
+insert into Professor values(null, 1, 7);
+
+
+
+
+
 

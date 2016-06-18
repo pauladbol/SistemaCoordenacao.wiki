@@ -16,11 +16,36 @@ create table PeriodoSolicitacao ( id int auto_increment primary key, data_inicio
 
 use SistemaCoordenacao;
 
+create table Usuario( id int primary key auto_increment not null, nome varchar(30), matricula varchar(10) );
+
+create table Aluno( id int primary key not null auto_increment, usuario_id int, constraint aluno_usuario foreign key (usuario_id) references Usuario (id) );
+
+create table Professor( id int primary key not null auto_increment, coordenador boolean, usuario_id int, constraint professor_usuario foreign key (usuario_id) references Usuario (id) );
+
+create table cre( id int primary key not null auto_increment, usuario_id int, constraint cre_usuario foreign key (usuario_id) references Usuario (id) );
+
+
+insert into Usuario values(1,'Bruno', '123');
+insert into Usuario values(null,'Paula', '456');
+insert into Usuario values(null,'Thiago', '789');
+insert into Usuario values(null,'Andrei', '012');
+insert into Usuario values(null,'Jorge', '134');
+insert into Usuario values(null,'Marcos', '145');
+insert into Usuario values(null,'Roger', '157');
+
+insert into Aluno values(1, 1);
+insert into Aluno values(null, 2);
+insert into Aluno values(null, 3);
+insert into Aluno values(null, 4);
+
+insert into cre values(1, 5);
+
+insert into Professor values(1, 0, 6);
+insert into Professor values(null, 1, 7);
+
 alter table solicitacao drop foreign key solicita_aluno;
 
 alter table solicitacao drop aluno;
-
-alter table usuario add tipo varchar(20);
 
 alter table solicitacao add usuario int;
 
@@ -29,22 +54,6 @@ alter table solicitacao add constraint solicita_usuario foreign key (usuario) re
 alter table disciplina change nome nome varchar(50);
 
 alter table solicitacao add nome_disciplina varchar(50);
-
-insert usuario (nome, matricula, tipo) values ('Thiago','123','Aluno');
-
-insert usuario (nome, matricula, tipo) values ('Paula','456','Aluno');
-
-insert usuario (nome, matricula, tipo) values ('Andrei','789','Aluno');
-
-insert usuario (nome, matricula, tipo) values ('Bruno','147','Aluno');
-
-insert usuario (nome, matricula, tipo) values ('Leonardo','987','Professor');
-
-insert usuario (nome, matricula, tipo) values ('Eliana','654','Professor');
-
-insert usuario (nome, matricula, tipo) values ('Regina','321','Professor');
-
-insert usuario (nome, matricula, tipo) values ('Marcia','741','Professor');
 
 insert curso (nome) values ('Analise e Desenvolvimento de Sistemas');
 
@@ -96,8 +105,6 @@ alter table solicitacao add data_prova date;
 
 use sistemacoordenacao;
 
-insert usuario (nome, matricula, tipo) values ('Marta','000','cre');
-
 alter table disciplina add professor int(11);
 
 alter table disciplina add coordenador int(11);
@@ -115,32 +122,7 @@ ALTER TABLE sistemacoordenacao.periodosolicitacao CHANGE COLUMN data_inicio data
 
 
 
-create table Usuario( id int primary key auto_increment not null, nome varchar(30), matricula varchar(10) );
 
-create table Aluno( id int primary key not null auto_increment, usuario_id int, constraint aluno_usuario foreign key (usuario_id) references Usuario (id) );
-
-create table Professor( id int primary key not null auto_increment, coordenador boolean, usuario_id int, constraint professor_usuario foreign key (usuario_id) references Usuario (id) );
-
-create table cre( id int primary key not null auto_increment, usuario_id int, constraint cre_usuario foreign key (usuario_id) references Usuario (id) );
-
-
-insert into Usuario values(1,'Bruno', '123');
-insert into Usuario values(null,'Paula', '456');
-insert into Usuario values(null,'Thiago', '789');
-insert into Usuario values(null,'Andrei', '012');
-insert into Usuario values(null,'Jorge', '134');
-insert into Usuario values(null,'Marcos', '145');
-insert into Usuario values(null,'Roger', '157');
-
-insert into Aluno values(1, 1);
-insert into Aluno values(null, 2);
-insert into Aluno values(null, 3);
-insert into Aluno values(null, 4);
-
-insert into cre values(1, 5);
-
-insert into Professor values(1, 0, 6);
-insert into Professor values(null, 1, 7);
 
 
 

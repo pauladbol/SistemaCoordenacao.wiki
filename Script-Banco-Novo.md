@@ -104,3 +104,7 @@ ALTER TABLE solicitacao DROP COLUMN nome_disciplina;
 ALTER TABLE sistemacoordenacao.solicitacao ADD COLUMN professor INT NULL AFTER data_prova, ADD INDEX solicita_professor_idx(professor ASC); ALTER TABLE sistemacoordenacao.solicitacao ADD CONSTRAINT solicita_professor FOREIGN KEY (professor) REFERENCES sistemacoordenacao.usuario (id) ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 ALTER TABLE sistemacoordenacao.periodosolicitacao CHANGE COLUMN data_inicio data_inicio DATE NOT NULL , CHANGE COLUMN data_fim data_fim DATE NULL ;
+
+delete from usuario where matricula = '123';
+delete from usuario where matricula = 'safdsfda';
+insert into usuario values(null,'Bruno', '123', 'Aluno', 0);

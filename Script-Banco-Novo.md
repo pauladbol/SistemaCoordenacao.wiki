@@ -112,3 +112,27 @@ insert into Usuario values(null,'Roger', '157', 'cre', 0, null);
 delete from usuario where matricula = '123';
 delete from usuario where matricula = 'safdsfda';
 insert into usuario values(null,'Bruno', '123', 'Aluno', 0);
+
+
+CREATE TABLE `sistemacoordenacao`.`disciplina_Professor` (
+  `id` INT NOT NULL,
+  `id_professor` INT NULL,
+  `id_Disciplina` INT NULL,
+  PRIMARY KEY (`id`),
+  INDEX `meupastelmaisbarato_idx` (`id_professor` ASC),
+  INDEX `meupastelmenosbarato_idx` (`id_Disciplina` ASC),
+  CONSTRAINT `meupastelmaisbarato`
+    FOREIGN KEY (`id_professor`)
+    REFERENCES `sistemacoordenacao`.`Usuario` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `meupastelmenosbarato`
+    FOREIGN KEY (`id_Disciplina`)
+    REFERENCES `sistemacoordenacao`.`disciplina` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+
+INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('1', '5', '1');
+INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('2', '6', '2');
+INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('3', '5', '3');
+INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('4', '6', '4');

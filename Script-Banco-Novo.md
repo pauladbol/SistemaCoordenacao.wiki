@@ -136,3 +136,4 @@ INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `
 INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('2', '6', '2');
 INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('3', '5', '3');
 INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('4', '6', '4');
+INSERT INTO `SistemaCoordenacao`.`disciplina_Professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('5', '5', '5');

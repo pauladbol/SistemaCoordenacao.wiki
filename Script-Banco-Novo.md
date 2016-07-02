@@ -23,14 +23,6 @@ create table Solicitacao( id int primary key auto_increment not null, protocolo 
 
 create table Documento( id int not null primary key auto_increment, arquivo longblob, solicitacao int, nome varchar(100), tamanho bigint, constraint documento_solicitacao foreign key (solicitacao) references solicitacao (id) );
 
-insert into Usuario values(1,'Bruno', '123', 'Aluno', 0);
-insert into Usuario values(null,'Paula', '456', 'Aluno', 0);
-insert into Usuario values(null,'Thiago', '789', 'Aluno',0);
-insert into Usuario values(null,'Andrei', '012', 'Aluno', 0);
-insert into Usuario values(null,'Jorge', '134', 'Professor', 0);
-insert into Usuario values(null,'Marcos', '145', 'Professor', 1);
-insert into Usuario values(null,'Roger', '157', 'cre', 0);
-
 
 alter table solicitacao drop foreign key solicita_aluno;
 
@@ -104,6 +96,18 @@ ALTER TABLE solicitacao DROP COLUMN nome_disciplina;
 ALTER TABLE sistemacoordenacao.solicitacao ADD COLUMN professor INT NULL AFTER data_prova, ADD INDEX solicita_professor_idx(professor ASC); ALTER TABLE sistemacoordenacao.solicitacao ADD CONSTRAINT solicita_professor FOREIGN KEY (professor) REFERENCES sistemacoordenacao.usuario (id) ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 ALTER TABLE sistemacoordenacao.periodosolicitacao CHANGE COLUMN data_inicio data_inicio DATE NOT NULL , CHANGE COLUMN data_fim data_fim DATE NULL ;
+
+alter table curso add coordenador int;
+
+alter table usuario add curso int;
+
+insert into Usuario values(1,'Bruno', '123', 'Aluno', 0, 1);
+insert into Usuario values(null,'Paula', '456', 'Aluno', 0, 1); 
+insert into Usuario values(null,'Thiago', '789', 'Aluno',0, 2); 
+insert into Usuario values(null,'Andrei', '012', 'Aluno', 0, 3); 
+insert into Usuario values(null,'Jorge', '134', 'Professor', 0, null); 
+insert into Usuario values(null,'Marcos', '145', 'Professor', 1, null); 
+insert into Usuario values(null,'Roger', '157', 'cre', 0, null);
 
 delete from usuario where matricula = '123';
 delete from usuario where matricula = 'safdsfda';

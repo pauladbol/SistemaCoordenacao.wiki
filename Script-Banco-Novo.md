@@ -23,7 +23,6 @@ create table Solicitacao( id int primary key auto_increment not null, protocolo 
 
 create table Documento( id int not null primary key auto_increment, arquivo longblob, solicitacao int, nome varchar(100), tamanho bigint, constraint documento_solicitacao foreign key (solicitacao) references solicitacao (id) );
 
-
 alter table solicitacao drop foreign key solicita_aluno;
 
 alter table solicitacao drop aluno;
@@ -34,9 +33,32 @@ alter table solicitacao add constraint solicita_usuario foreign key (usuario) re
 
 alter table disciplina change nome nome varchar(50);
 
-alter table solicitacao add nome_disciplina varchar(50);
+alter table solicitacao add nome_disciplina varchar(50)
 
-insert curso (nome) values ('Analise e Desenvolvimento de Sistemas');
+alter table PeriodoSolicitacao change date_fim data_fim timestamp;
+
+alter table solicitacao add data_prova date;
+
+alter table disciplina add professor int(11);
+
+alter table disciplina add coordenador int(11);
+
+alter table disciplina add foreign key (professor) references Usuario(id);
+
+ALTER TABLE solicitacao DROP COLUMN nome_disciplina;
+
+
+ALTER TABLE sistemacoordenacao.solicitacao ADD COLUMN professor INT NULL AFTER data_prova, ADD INDEX solicita_professor_idx(professor ASC); ALTER TABLE sistemacoordenacao.solicitacao ADD CONSTRAINT solicita_professor FOREIGN KEY (professor) REFERENCES sistemacoordenacao.usuario (id) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+ALTER TABLE sistemacoordenacao.periodosolicitacao CHANGE COLUMN data_inicio data_inicio DATE NOT NULL , CHANGE COLUMN data_fim data_fim DATE NULL ;
+
+alter table curso add coordenador int;
+alter table solicitacao add coordenador int;
+alter table usuario add curso int;
+
+insert into Usuario values(1,'Bruno', '123', 'Aluno', 0, 1); insert into Usuario values(null,'Paula', '456', 'Aluno', 0, 1); insert into Usuario values(null,'Thiago', '789', 'Aluno',0, 2); insert into Usuario values(null,'Andrei', '012', 'Aluno', 0, 3); insert into Usuario values(null,'Jorge', '134', 'Professor', 0, null); insert into Usuario values(null,'Marcos', '145', 'Professor', 1, null); insert into Usuario values(null,'Roger', '157', 'cre', 0, null);
+
+insert curso (nome, coordenador) values ('Analise e Desenvolvimento de Sistemas', 6);
 
 insert curso (nome) values ('Eletronica Industrial');
 
@@ -79,35 +101,6 @@ insert disciplinacurso (curso_id, disciplina_id) values (4,4);
 insert disciplinacurso (curso_id, disciplina_id) values (5,3);
 
 insert disciplinacurso (curso_id, disciplina_id) values (5,4);
-
-alter table PeriodoSolicitacao change date_fim data_fim timestamp;
-
-alter table solicitacao add data_prova date;
-
-alter table disciplina add professor int(11);
-
-alter table disciplina add coordenador int(11);
-
-alter table disciplina add foreign key (professor) references Usuario(id);
-
-ALTER TABLE solicitacao DROP COLUMN nome_disciplina;
-
-
-ALTER TABLE sistemacoordenacao.solicitacao ADD COLUMN professor INT NULL AFTER data_prova, ADD INDEX solicita_professor_idx(professor ASC); ALTER TABLE sistemacoordenacao.solicitacao ADD CONSTRAINT solicita_professor FOREIGN KEY (professor) REFERENCES sistemacoordenacao.usuario (id) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
-ALTER TABLE sistemacoordenacao.periodosolicitacao CHANGE COLUMN data_inicio data_inicio DATE NOT NULL , CHANGE COLUMN data_fim data_fim DATE NULL ;
-
-alter table curso add coordenador int;
-
-alter table usuario add curso int;
-
-insert into Usuario values(1,'Bruno', '123', 'Aluno', 0, 1);
-insert into Usuario values(null,'Paula', '456', 'Aluno', 0, 1); 
-insert into Usuario values(null,'Thiago', '789', 'Aluno',0, 2); 
-insert into Usuario values(null,'Andrei', '012', 'Aluno', 0, 3); 
-insert into Usuario values(null,'Jorge', '134', 'Professor', 0, null); 
-insert into Usuario values(null,'Marcos', '145', 'Professor', 1, null); 
-insert into Usuario values(null,'Roger', '157', 'cre', 0, null);
 
 delete from usuario where matricula = '123';
 delete from usuario where matricula = 'safdsfda';

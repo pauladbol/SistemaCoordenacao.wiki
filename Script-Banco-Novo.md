@@ -132,3 +132,5 @@ INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `
 INSERT INTO `SistemaCoordenacao`.`disciplina_Professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('5', '5', '5');
 INSERT INTO `SistemaCoordenacao`.`disciplina_Professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('6', '6', '5');
 
+ALTER TABLE `sistemacoordenacao`.`usuario` 
+ADD COLUMN `email` VARCHAR(45) NULL AFTER `curso`;

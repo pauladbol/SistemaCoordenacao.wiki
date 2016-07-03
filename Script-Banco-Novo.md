@@ -56,7 +56,9 @@ alter table curso add coordenador int;
 alter table solicitacao add coordenador int;
 alter table usuario add curso int;
 
-insert into Usuario values(1,'Bruno', '123', 'Aluno', 0, 1); insert into Usuario values(null,'Paula', '456', 'Aluno', 0, 1); insert into Usuario values(null,'Thiago', '789', 'Aluno',0, 2); insert into Usuario values(null,'Andrei', '012', 'Aluno', 0, 3); insert into Usuario values(null,'Jorge', '134', 'Professor', 0, null); insert into Usuario values(null,'Marcos', '145', 'Professor', 1, null); insert into Usuario values(null,'Roger', '157', 'cre', 0, null);
+alter table usuario add email varchar(60);
+
+insert into Usuario values(1,'Bruno', '123', 'Aluno', 0, 1, 'bruno.scheltzke@restinga.ifrs.edu.br'); insert into Usuario values(null,'Paula', '456', 'Aluno', 0, 1, 'paula.bol@restinga.ifrs.edu.br'); insert into Usuario values(null,'Thiago', '789', 'Aluno',0, 2, 'tmcosta@restinga.ifrs.edu.br'); insert into Usuario values(null,'Andrei', '012', 'Aluno', 0, 3, 'ardlsdandrade@restinga.ifrs.edu.br'); insert into Usuario values(null,'Jorge', '134', 'Professor', 0, null, 'teste@tes.com'); insert into Usuario values(null,'Marcos', '145', 'Professor', 1, null, 'teste@teste.com'); insert into Usuario values(null,'Roger', '157', 'cre', 0, null, 'cre123cre@gmail.com');
 
 insert curso (nome, coordenador) values ('Analise e Desenvolvimento de Sistemas', 6);
 
@@ -132,5 +134,3 @@ INSERT INTO `sistemacoordenacao`.`disciplina_professor` (`id`, `id_professor`, `
 INSERT INTO `SistemaCoordenacao`.`disciplina_Professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('5', '5', '5');
 INSERT INTO `SistemaCoordenacao`.`disciplina_Professor` (`id`, `id_professor`, `id_Disciplina`) VALUES ('6', '6', '5');
 
-ALTER TABLE `sistemacoordenacao`.`usuario` 
-ADD COLUMN `email` VARCHAR(45) NULL AFTER `curso`;

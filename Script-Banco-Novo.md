@@ -33,7 +33,7 @@ alter table solicitacao add constraint solicita_usuario foreign key (usuario) re
 
 alter table disciplina change nome nome varchar(50);
 
-alter table solicitacao add nome_disciplina varchar(50)
+alter table solicitacao add nome_disciplina varchar(50);
 
 alter table PeriodoSolicitacao change date_fim data_fim timestamp;
 
